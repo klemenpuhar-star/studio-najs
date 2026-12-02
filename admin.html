@@ -723,7 +723,7 @@ header .brand .brand-tag[style]{ opacity:.55 !important }   /* oznaka razlicice 
 </style>
 </head>
 <body>
-<!-- NAJS-BUILD: v71-2026-11-25 - barvna legenda kategorij skrita (racunalnik in telefon); v70: potreba »Neukrotljivi lasje«; v69: aplikacija na zaslonu (manifest, ikone), pisave in knjiznici na najs.si (fiksne razlicice); v68: narocila: placilo s kartico (SumUp), stikalo za vklop kartice v nastavitvah trgovine; v67: zavihek Novicke (narocniki, kode, izvoz, popust); v66: narocila: prikaz popusta s kodo novick; v65: okno opravka: sprememba datuma in ure; nizki zasloni: kompaktnejsa glava, potreba Styling v obrazcu izdelka, legenda v eni vrsti, koledar do dna zaslona; v64: izdelki: polje Navodila za uporabo; v63: posebni delovni dnevi (posebni_dnevi); v62: narocila: statusi glede na nacin dostave; v61: narocila: placilo ob prevzemu v salonu; v60: preklop med Izdelki, Narocila in Blagajna skrije prejsnji pogled; v59: narocila: naslov prejemnika za UPN QR, doplacilo za povzetje; v58: vrsta Dodatki; v57: celoten obrazec (vrsta, potrebe, priporocam, kljucna sestavina, zakaj deluje, barvne razlicice), iskalnik, filtri, slicice, opozorila, gumb Podvoji -->
+<!-- NAJS-BUILD: v72-2026-12-02 - izdelki: polji »V kompletu« in »Brezplačno v kompletu« za darilne komplete; v71: barvna legenda kategorij skrita (racunalnik in telefon); v70: potreba »Neukrotljivi lasje«; v69: aplikacija na zaslonu (manifest, ikone), pisave in knjiznici na najs.si (fiksne razlicice); v68: narocila: placilo s kartico (SumUp), stikalo za vklop kartice v nastavitvah trgovine; v67: zavihek Novicke (narocniki, kode, izvoz, popust); v66: narocila: prikaz popusta s kodo novick; v65: okno opravka: sprememba datuma in ure; nizki zasloni: kompaktnejsa glava, potreba Styling v obrazcu izdelka, legenda v eni vrsti, koledar do dna zaslona; v64: izdelki: polje Navodila za uporabo; v63: posebni delovni dnevi (posebni_dnevi); v62: narocila: statusi glede na nacin dostave; v61: narocila: placilo ob prevzemu v salonu; v60: preklop med Izdelki, Narocila in Blagajna skrije prejsnji pogled; v59: narocila: naslov prejemnika za UPN QR, doplacilo za povzetje; v58: vrsta Dodatki; v57: celoten obrazec (vrsta, potrebe, priporocam, kljucna sestavina, zakaj deluje, barvne razlicice), iskalnik, filtri, slicice, opozorila, gumb Podvoji -->
 
 <div class="login-wrap" id="loginView">
   <div class="login-card">
@@ -739,7 +739,7 @@ header .brand .brand-tag[style]{ opacity:.55 !important }   /* oznaka razlicice 
 
 <div id="appView" class="hidden">
   <header>
-    <div class="brand"><img src="logo.png" alt="Frizerski studio Najs" class="logo-img" /><span class="brand-tag">admin</span><span class="brand-tag" style="opacity:.32;letter-spacing:.05em">v71 · 25.11.</span></div>
+    <div class="brand"><img src="logo.png" alt="Frizerski studio Najs" class="logo-img" /><span class="brand-tag">admin</span><span class="brand-tag" style="opacity:.32;letter-spacing:.05em">v72 · 2.12.</span></div>
     <div class="right"><span class="who" id="whoLabel"></span><button class="btn-ghost" id="pwdBtn">Geslo</button><button class="btn-ghost" id="logoutBtn">Odjava</button></div>
   </header>
 
@@ -2011,6 +2011,9 @@ function izdelekForma(a,nacin){
     +'<div class="obr-row"><label style="flex:1 0 100%">Zakaj deluje – besedo med **zvezdicami** trgovina izpiše krepko<textarea id="izZakaj" rows="3">'+esc(a.zakaj||'')+'</textarea></label></div>'
     +'<div class="iz-predogled" id="izZakajPre"></div>'
     +'<div class="obr-row"><label style="flex:1 0 100%">Navodila za uporabo (trgovina jih izpiše pod opisom)<textarea id="izNavodila" rows="3" placeholder="npr. Nanesite na mokre lase, zmasirajte in sperite.">'+esc(a.navodila||'')+'</textarea></label></div>'
+    +'<div class="iz-sek">Darilni komplet <span>(samo pri vrsti »Darilni kompleti« – vsak izdelek v svojo vrstico)</span></div>'
+    +'<div class="obr-row"><label style="flex:1 0 100%">V kompletu<textarea id="izVsebina" rows="3" placeholder="npr. Energy Shampoo 250 ml">'+esc(a.vsebina||'')+'</textarea></label></div>'
+    +'<div class="obr-row"><label style="flex:1 0 100%">Brezplačno v kompletu – ceno v oklepaju trgovina sešteje v »vrednost«<textarea id="izDarila" rows="3" placeholder="npr. Energy Lotion 100 ml (17,90 €)">'+esc(a.darila||'')+'</textarea></label></div>'
     +'<div class="iz-sek">Slika</div>'
     +'<div class="iz-slika-vrsta"><img id="izSlikaPre" alt="">'
     +'<label>Ime datoteke (Klemen jo naloži v koren repozitorija, npr. kemon-actyva-volume-250.webp)<input type="text" id="izSlika" value="'+esc(a.slika_url||'')+'"></label></div>'
@@ -2058,6 +2061,8 @@ function izdelekForma(a,nacin){
       kljucna_sestavina:document.getElementById('izKljuc').value.trim()||null,
       zakaj:document.getElementById('izZakaj').value.trim()||null,
       navodila:document.getElementById('izNavodila').value.trim()||null,
+      vsebina:(document.getElementById('izVsebina')||{value:''}).value.trim()||null,   /* v72 */
+      darila:(document.getElementById('izDarila')||{value:''}).value.trim()||null,
       potrebe:potrebe,
       priporoceno:document.getElementById('izPrip').checked,
       slika_url:document.getElementById('izSlika').value.trim()||null,
