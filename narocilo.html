@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- NAJS-NAROCILO: v11-2026-11-19 (pisave in knjiznica za bazo na najs.si (fiksna razlicica), ikone, kontrast; v10: posebni delovni dnevi iz tabele posebni_dnevi; v9: zaprti prazniki) -->
+<!-- NAJS-NAROCILO: v12-2026-12-11 (od 2027 torek vedno popoldan, sreda vedno dopoldan; v11: pisave in knjiznica za bazo na najs.si (fiksna razlicica), ikone, kontrast; v10: posebni delovni dnevi iz tabele posebni_dnevi; v9: zaprti prazniki) -->
 <html lang="sl">
 <head>
 <meta charset="UTF-8">
@@ -96,6 +96,7 @@ var DCW={0:{},1:{},2:{}};   /* urnik po tednih: 0=vsak, 1=lihi, 2=sodi ISO teden
 /* Teden A ali B se steje od fiksnega ponedeljka 5.10.2026 – tako se izmenjava
    ne zalomi ob letih s 53 tedni (enako kot v bazi: najs_teden_vrsta). */
 function tedenVrsta(ds){
+  if(String(ds)>='2027-01-01') return 0;   /* od 2027 ni izmenjave: torek vedno popoldan, sreda vedno dopoldan (vrstice teden 0) */
   var p=String(ds).split('-');
   var dni=Math.floor((Date.UTC(+p[0],+p[1]-1,+p[2]) - Date.UTC(2026,9,5))/86400000);
   var teden=Math.floor(dni/7);

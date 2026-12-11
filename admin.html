@@ -726,7 +726,7 @@ header .brand .brand-tag[style]{ opacity:.55 !important }   /* oznaka razlicice 
 </style>
 </head>
 <body>
-<!-- NAJS-BUILD: v74-2026-12-10 - koledar: vodoravne crte tocno na polni uri (in rahla na pol ure); v73: koledar: dolgi nazivi praznikov se prelomijo v vec vrstic, vse celice enako siroke (minmax(0,1fr)); v72: izdelki: polji »V kompletu« in »Brezplačno v kompletu« za darilne komplete; v71: barvna legenda kategorij skrita (racunalnik in telefon); v70: potreba »Neukrotljivi lasje«; v69: aplikacija na zaslonu (manifest, ikone), pisave in knjiznici na najs.si (fiksne razlicice); v68: narocila: placilo s kartico (SumUp), stikalo za vklop kartice v nastavitvah trgovine; v67: zavihek Novicke (narocniki, kode, izvoz, popust); v66: narocila: prikaz popusta s kodo novick; v65: okno opravka: sprememba datuma in ure; nizki zasloni: kompaktnejsa glava, potreba Styling v obrazcu izdelka, legenda v eni vrsti, koledar do dna zaslona; v64: izdelki: polje Navodila za uporabo; v63: posebni delovni dnevi (posebni_dnevi); v62: narocila: statusi glede na nacin dostave; v61: narocila: placilo ob prevzemu v salonu; v60: preklop med Izdelki, Narocila in Blagajna skrije prejsnji pogled; v59: narocila: naslov prejemnika za UPN QR, doplacilo za povzetje; v58: vrsta Dodatki; v57: celoten obrazec (vrsta, potrebe, priporocam, kljucna sestavina, zakaj deluje, barvne razlicice), iskalnik, filtri, slicice, opozorila, gumb Podvoji -->
+<!-- NAJS-BUILD: v75-2026-12-11 - od 2027 torek vedno popoldan, sreda vedno dopoldan (brez izmenjave tednov); v74: koledar: vodoravne crte tocno na polni uri (in rahla na pol ure); v73: koledar: dolgi nazivi praznikov se prelomijo v vec vrstic, vse celice enako siroke (minmax(0,1fr)); v72: izdelki: polji »V kompletu« in »Brezplačno v kompletu« za darilne komplete; v71: barvna legenda kategorij skrita (racunalnik in telefon); v70: potreba »Neukrotljivi lasje«; v69: aplikacija na zaslonu (manifest, ikone), pisave in knjiznici na najs.si (fiksne razlicice); v68: narocila: placilo s kartico (SumUp), stikalo za vklop kartice v nastavitvah trgovine; v67: zavihek Novicke (narocniki, kode, izvoz, popust); v66: narocila: prikaz popusta s kodo novick; v65: okno opravka: sprememba datuma in ure; nizki zasloni: kompaktnejsa glava, potreba Styling v obrazcu izdelka, legenda v eni vrsti, koledar do dna zaslona; v64: izdelki: polje Navodila za uporabo; v63: posebni delovni dnevi (posebni_dnevi); v62: narocila: statusi glede na nacin dostave; v61: narocila: placilo ob prevzemu v salonu; v60: preklop med Izdelki, Narocila in Blagajna skrije prejsnji pogled; v59: narocila: naslov prejemnika za UPN QR, doplacilo za povzetje; v58: vrsta Dodatki; v57: celoten obrazec (vrsta, potrebe, priporocam, kljucna sestavina, zakaj deluje, barvne razlicice), iskalnik, filtri, slicice, opozorila, gumb Podvoji -->
 
 <div class="login-wrap" id="loginView">
   <div class="login-card">
@@ -742,7 +742,7 @@ header .brand .brand-tag[style]{ opacity:.55 !important }   /* oznaka razlicice 
 
 <div id="appView" class="hidden">
   <header>
-    <div class="brand"><img src="logo.png" alt="Frizerski studio Najs" class="logo-img" /><span class="brand-tag">admin</span><span class="brand-tag" style="opacity:.32;letter-spacing:.05em">v74 · 10.12.</span></div>
+    <div class="brand"><img src="logo.png" alt="Frizerski studio Najs" class="logo-img" /><span class="brand-tag">admin</span><span class="brand-tag" style="opacity:.32;letter-spacing:.05em">v75 · 11.12.</span></div>
     <div class="right"><span class="who" id="whoLabel"></span><button class="btn-ghost" id="pwdBtn">Geslo</button><button class="btn-ghost" id="logoutBtn">Odjava</button></div>
   </header>
 
@@ -942,6 +942,7 @@ var DCAS=null; /* iz tabele delovni_cas: teden (0=vsak,1=lihi,2=sodi) -> dan; nu
 /* Teden A ali B se steje od fiksnega ponedeljka 5.10.2026 – tako se izmenjava
    ne zalomi ob letih s 53 tedni (enako kot v bazi: najs_teden_vrsta). */
 function tedenVrsta(ds){
+  if(String(ds)>='2027-01-01') return 0;   /* od 2027 ni izmenjave: torek vedno popoldan, sreda vedno dopoldan (vrstice teden 0) */
   var p=String(ds).split('-');
   var dni=Math.floor((Date.UTC(+p[0],+p[1]-1,+p[2]) - Date.UTC(2026,9,5))/86400000);
   var teden=Math.floor(dni/7);
