@@ -218,6 +218,12 @@ header .who{font-size:.74rem;opacity:.65}
   white-space:normal;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto;padding:0 2px}
 @media(max-width:820px){.dayhead .praznik{font-size:.5rem}}
 .gutter{position:relative;height:624px}
+/* v76: ure (levo) in kot glave ostanejo vidni pri vodoravnem pomikanju tedna */
+.cal-body>.gutter{position:sticky;left:0;z-index:6;background:#fff;box-shadow:1px 0 0 #eceae6}
+.cal-head{z-index:8}
+.cal-head>div:first-child{position:sticky;left:0;z-index:9;background:#fff;box-shadow:1px 0 0 #eceae6}
+.gutter .hr.prva{transform:translateY(2px)}
+.gutter .hr.zadnja{transform:translateY(calc(-100% - 2px))}
 .gutter .hr{position:absolute;right:6px;font-size:.64rem;opacity:.5;transform:translateY(-50%)}
 /* v74: crte tocno na polno uro (mocnejsa) in pol ure (rahla); --hpx = visina ure iz JS */
 .col{position:relative;height:624px;border-left:1px solid #f0eee9;--hpx:92px;
@@ -726,7 +732,7 @@ header .brand .brand-tag[style]{ opacity:.55 !important }   /* oznaka razlicice 
 </style>
 </head>
 <body>
-<!-- NAJS-BUILD: v75-2026-12-11 - od 2027 torek vedno popoldan, sreda vedno dopoldan (brez izmenjave tednov); v74: koledar: vodoravne crte tocno na polni uri (in rahla na pol ure); v73: koledar: dolgi nazivi praznikov se prelomijo v vec vrstic, vse celice enako siroke (minmax(0,1fr)); v72: izdelki: polji »V kompletu« in »Brezplačno v kompletu« za darilne komplete; v71: barvna legenda kategorij skrita (racunalnik in telefon); v70: potreba »Neukrotljivi lasje«; v69: aplikacija na zaslonu (manifest, ikone), pisave in knjiznici na najs.si (fiksne razlicice); v68: narocila: placilo s kartico (SumUp), stikalo za vklop kartice v nastavitvah trgovine; v67: zavihek Novicke (narocniki, kode, izvoz, popust); v66: narocila: prikaz popusta s kodo novick; v65: okno opravka: sprememba datuma in ure; nizki zasloni: kompaktnejsa glava, potreba Styling v obrazcu izdelka, legenda v eni vrsti, koledar do dna zaslona; v64: izdelki: polje Navodila za uporabo; v63: posebni delovni dnevi (posebni_dnevi); v62: narocila: statusi glede na nacin dostave; v61: narocila: placilo ob prevzemu v salonu; v60: preklop med Izdelki, Narocila in Blagajna skrije prejsnji pogled; v59: narocila: naslov prejemnika za UPN QR, doplacilo za povzetje; v58: vrsta Dodatki; v57: celoten obrazec (vrsta, potrebe, priporocam, kljucna sestavina, zakaj deluje, barvne razlicice), iskalnik, filtri, slicice, opozorila, gumb Podvoji -->
+<!-- NAJS-BUILD: v76-2026-12-17 - koledar (dan in teden) samo 6:00-21:00; ure na levi ostanejo vidne pri vodoravnem pomikanju tedna; v75: od 2027 torek vedno popoldan, sreda vedno dopoldan (brez izmenjave tednov); v74: koledar: vodoravne crte tocno na polni uri (in rahla na pol ure); v73: koledar: dolgi nazivi praznikov se prelomijo v vec vrstic, vse celice enako siroke (minmax(0,1fr)); v72: izdelki: polji »V kompletu« in »Brezplačno v kompletu« za darilne komplete; v71: barvna legenda kategorij skrita (racunalnik in telefon); v70: potreba »Neukrotljivi lasje«; v69: aplikacija na zaslonu (manifest, ikone), pisave in knjiznici na najs.si (fiksne razlicice); v68: narocila: placilo s kartico (SumUp), stikalo za vklop kartice v nastavitvah trgovine; v67: zavihek Novicke (narocniki, kode, izvoz, popust); v66: narocila: prikaz popusta s kodo novick; v65: okno opravka: sprememba datuma in ure; nizki zasloni: kompaktnejsa glava, potreba Styling v obrazcu izdelka, legenda v eni vrsti, koledar do dna zaslona; v64: izdelki: polje Navodila za uporabo; v63: posebni delovni dnevi (posebni_dnevi); v62: narocila: statusi glede na nacin dostave; v61: narocila: placilo ob prevzemu v salonu; v60: preklop med Izdelki, Narocila in Blagajna skrije prejsnji pogled; v59: narocila: naslov prejemnika za UPN QR, doplacilo za povzetje; v58: vrsta Dodatki; v57: celoten obrazec (vrsta, potrebe, priporocam, kljucna sestavina, zakaj deluje, barvne razlicice), iskalnik, filtri, slicice, opozorila, gumb Podvoji -->
 
 <div class="login-wrap" id="loginView">
   <div class="login-card">
@@ -742,7 +748,7 @@ header .brand .brand-tag[style]{ opacity:.55 !important }   /* oznaka razlicice 
 
 <div id="appView" class="hidden">
   <header>
-    <div class="brand"><img src="logo.png" alt="Frizerski studio Najs" class="logo-img" /><span class="brand-tag">admin</span><span class="brand-tag" style="opacity:.32;letter-spacing:.05em">v75 · 11.12.</span></div>
+    <div class="brand"><img src="logo.png" alt="Frizerski studio Najs" class="logo-img" /><span class="brand-tag">admin</span><span class="brand-tag" style="opacity:.32;letter-spacing:.05em">v76 · 17.12.</span></div>
     <div class="right"><span class="who" id="whoLabel"></span><button class="btn-ghost" id="pwdBtn">Geslo</button><button class="btn-ghost" id="logoutBtn">Odjava</button></div>
   </header>
 
@@ -853,13 +859,15 @@ var sb=supabase.createClient(SB_URL,SB_KEY);
 var loginView=document.getElementById('loginView'),appView=document.getElementById('appView');
 var calScroll=document.getElementById('calScroll'),nujniList=document.getElementById('nujniList'),miniEl=document.getElementById('mini');
 
-var H0=0,H1=24,HOUR_PX=92,PXMIN=HOUR_PX/60,TOTAL=(H1-H0)*HOUR_PX;
+var H0=6,H1=21,HOUR_PX=92,PXMIN=HOUR_PX/60,TOTAL=(H1-H0)*HOUR_PX;
 /* Merilo casovnice: 30-minutni termin je visok tocno toliko, kot zasedejo njegove tri vrstice
    (ura, ime, storitev) — izmerjeno s pisavo Poppins: racunalnik 45,8px -> 92 px/uro (30 min = 46px),
    telefon 42,3px -> 86 px/uro (30 min = 43px). Vse ostalo (ure, termini, opravki) se skalira enako. */
 function nastaviMerilo(){ HOUR_PX=(window.innerWidth<=820)?86:92; PXMIN=HOUR_PX/60; TOTAL=(H1-H0)*HOUR_PX; }
 nastaviMerilo();
-var ZACETNA_URA=6, VIDNIH_UR=15;   /* ob odprtju vidno 6:00–21:00, pomik mogoc do polnoci */
+var ZACETNA_URA=6, VIDNIH_UR=15;   /* v76: koledar prikazuje samo 6:00–21:00 */
+/* v76: termin zunaj 6–21 se prireze na rob koledarja, da ostane viden */
+function obreziCas(s,e,minH){var a=Math.max(H0*60,Math.min(s,H1*60)),b=Math.max(H0*60,Math.min(e,H1*60));var top=(a-H0*60)*PXMIN,hgt=Math.max((b-a)*PXMIN,minH);if(top+hgt>TOTAL)top=Math.max(0,TOTAL-hgt);return {top:top,hgt:hgt};}
 var DOW=['PON','TOR','SRE','ČET','PET','SOB','NED'];
 var DOWF=['PONEDELJEK','TOREK','SREDA','ČETRTEK','PETEK','SOBOTA','NEDELJA'];
 var DNI=['nedelja','ponedeljek','torek','sreda','četrtek','petek','sobota'];
@@ -1288,7 +1296,7 @@ function load(){
   /* ohrani navpicni polozaj in staro vsebino, dokler ne pridejo novi podatki,
      da koledar ne skoci na vrh ob vsaki menjavi dneva */
   var jeIzrisan = !!calScroll.querySelector('.cal');
-  var ohraniY = jeIzrisan ? calScroll.scrollTop : ZACETNA_URA*HOUR_PX;
+  var ohraniY = jeIzrisan ? calScroll.scrollTop : (ZACETNA_URA-H0)*HOUR_PX;
   if(!jeIzrisan) calScroll.innerHTML='<div class="empty">Nalagam …</div>';
   else calScroll.classList.add('osvezujem');
   calScroll.classList.remove('brez-drsnika');
@@ -2458,9 +2466,10 @@ function risiCrtoZdaj(days){
     var col=calScroll.querySelector('.col[data-date="'+di+'"]');
     if(!col) return;                                  /* danasnji dan ni v pogledu */
     var min=zdaj.getHours()*60+zdaj.getMinutes();
+    if(min<H0*60||min>H1*60) return;                  /* v76: zunaj prikazanih ur */
     var el=document.createElement('div');
     el.className='crta-zdaj';
-    el.style.top=(min*PXMIN)+'px';
+    el.style.top=((min-H0*60)*PXMIN)+'px';
     el.innerHTML='<span class="crta-pika"></span><span class="crta-ura">'+pad(zdaj.getHours())+':'+pad(zdaj.getMinutes())+'</span>';
     col.appendChild(el);
   }
@@ -2494,7 +2503,7 @@ function renderCal(days,bookings,blocks){
   var h='<div class="cal '+(N>1?'multi':'')+'"><div class="cal-head" style="grid-template-columns:'+gc+'"><div></div>';
   days.forEach(function(d){var info=dayInfo(d);var hcls=info.closed?'off':(info.arrangement?'arr':'');var tt=info.praznik?' title="'+esc(info.praznik)+'"':'';var pz=info.praznik?'<div class="praznik">'+esc(info.praznik)+'</div>':'';h+='<div class="dayhead '+hcls+(isoOf(d)===isoToday()?' today':'')+'"'+tt+'><div class="dow">'+(N===1?DOWF:DOW)[(d.getDay()+6)%7]+'</div><div class="dnum">'+pad(d.getDate())+'.'+pad(d.getMonth()+1)+'.'+d.getFullYear()+'</div>'+pz+'</div>';});
   h+='</div><div class="cal-body" style="grid-template-columns:'+gc+'"><div class="gutter" style="height:'+TOTAL+'px">';
-  for(var hh=H0;hh<=H1;hh++){h+='<div class="hr" style="top:'+((hh-H0)*HOUR_PX)+'px">'+pad(hh)+':00</div>';}
+  for(var hh=H0;hh<=H1;hh++){h+='<div class="hr'+(hh===H0?' prva':'')+(hh===H1?' zadnja':'')+'" style="top:'+((hh-H0)*HOUR_PX)+'px">'+pad(hh)+':00</div>';}
   h+='</div>';
   days.forEach(function(d){
     var info=dayInfo(d),di=isoOf(d),col='<div class="col" data-date="'+di+'" style="height:'+TOTAL+'px;--hpx:'+HOUR_PX+'px">';
@@ -2513,7 +2522,7 @@ function renderCal(days,bookings,blocks){
     var RAZ=razporediStolpce(dnevni);
     bookings.filter(function(b){return b.booking_date===di;}).forEach(function(b){
       cache[b.id]=b;var s=toMin(b.start_time),e=toMin(b.end_time)||(s+(b.total_duration_min||30));
-      var top=(s-H0*60)*PXMIN,hgt=Math.max((e-s)*PXMIN,20);
+      var oc=obreziCas(s,e,20),top=oc.top,hgt=oc.hgt;
       var cls=({'potrjeno':'potrjeno','opravljeno':'opravljeno','preklicano':'preklicano'})[b.status]||'';
       var cc=evStyle(b);
       var kratek=(e-s)<30;
@@ -2525,7 +2534,7 @@ function renderCal(days,bookings,blocks){
     });
     blocks.filter(function(bl){return bl.block_date===di;}).forEach(function(bl){
       blockCache[bl.id]=bl;
-      var s=toMin(bl.start_time),e=toMin(bl.end_time),top=(s-H0*60)*PXMIN,hgt=Math.max((e-s)*PXMIN,18);
+      var s=toMin(bl.start_time),e=toMin(bl.end_time),oc=obreziCas(s,e,18),top=oc.top,hgt=oc.hgt;
       col+='<div class="ev block" data-blk="'+bl.id+'" style="top:'+top+'px;height:'+hgt+'px;'+stolpecSlog(RAZ['k'+bl.id])+'"><div class="ev-t">'+hm(bl.start_time)+'–'+hm(bl.end_time)+'</div><div class="ev-n">'+esc(bl.note||'Opravek')+'</div>'+(bl.note?'<div class="ev-s">opravek</div>':'')+'</div>';
     });
     col+='</div>';h+=col;
