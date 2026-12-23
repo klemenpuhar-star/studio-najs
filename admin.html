@@ -732,7 +732,7 @@ header .brand .brand-tag[style]{ opacity:.55 !important }   /* oznaka razlicice 
 </style>
 </head>
 <body>
-<!-- NAJS-BUILD: v76-2026-12-17 - koledar (dan in teden) samo 6:00-21:00; ure na levi ostanejo vidne pri vodoravnem pomikanju tedna; v75: od 2027 torek vedno popoldan, sreda vedno dopoldan (brez izmenjave tednov); v74: koledar: vodoravne crte tocno na polni uri (in rahla na pol ure); v73: koledar: dolgi nazivi praznikov se prelomijo v vec vrstic, vse celice enako siroke (minmax(0,1fr)); v72: izdelki: polji »V kompletu« in »Brezplačno v kompletu« za darilne komplete; v71: barvna legenda kategorij skrita (racunalnik in telefon); v70: potreba »Neukrotljivi lasje«; v69: aplikacija na zaslonu (manifest, ikone), pisave in knjiznici na najs.si (fiksne razlicice); v68: narocila: placilo s kartico (SumUp), stikalo za vklop kartice v nastavitvah trgovine; v67: zavihek Novicke (narocniki, kode, izvoz, popust); v66: narocila: prikaz popusta s kodo novick; v65: okno opravka: sprememba datuma in ure; nizki zasloni: kompaktnejsa glava, potreba Styling v obrazcu izdelka, legenda v eni vrsti, koledar do dna zaslona; v64: izdelki: polje Navodila za uporabo; v63: posebni delovni dnevi (posebni_dnevi); v62: narocila: statusi glede na nacin dostave; v61: narocila: placilo ob prevzemu v salonu; v60: preklop med Izdelki, Narocila in Blagajna skrije prejsnji pogled; v59: narocila: naslov prejemnika za UPN QR, doplacilo za povzetje; v58: vrsta Dodatki; v57: celoten obrazec (vrsta, potrebe, priporocam, kljucna sestavina, zakaj deluje, barvne razlicice), iskalnik, filtri, slicice, opozorila, gumb Podvoji -->
+<!-- NAJS-BUILD: v77-2026-12-23 - zavihek Boni (darilni boni iz spletne trgovine: iskanje, unovcenje v salonu tudi delno, preklic, PDF, ponovno posiljanje); narocila: darilni bon po e-posti, placilo z bonom; v76: koledar (dan in teden) samo 6:00-21:00; ure na levi ostanejo vidne pri vodoravnem pomikanju tedna; v75: od 2027 torek vedno popoldan, sreda vedno dopoldan (brez izmenjave tednov); v74: koledar: vodoravne crte tocno na polni uri (in rahla na pol ure); v73: koledar: dolgi nazivi praznikov se prelomijo v vec vrstic, vse celice enako siroke (minmax(0,1fr)); v72: izdelki: polji »V kompletu« in »Brezplačno v kompletu« za darilne komplete; v71: barvna legenda kategorij skrita (racunalnik in telefon); v70: potreba »Neukrotljivi lasje«; v69: aplikacija na zaslonu (manifest, ikone), pisave in knjiznici na najs.si (fiksne razlicice); v68: narocila: placilo s kartico (SumUp), stikalo za vklop kartice v nastavitvah trgovine; v67: zavihek Novicke (narocniki, kode, izvoz, popust); v66: narocila: prikaz popusta s kodo novick; v65: okno opravka: sprememba datuma in ure; nizki zasloni: kompaktnejsa glava, potreba Styling v obrazcu izdelka, legenda v eni vrsti, koledar do dna zaslona; v64: izdelki: polje Navodila za uporabo; v63: posebni delovni dnevi (posebni_dnevi); v62: narocila: statusi glede na nacin dostave; v61: narocila: placilo ob prevzemu v salonu; v60: preklop med Izdelki, Narocila in Blagajna skrije prejsnji pogled; v59: narocila: naslov prejemnika za UPN QR, doplacilo za povzetje; v58: vrsta Dodatki; v57: celoten obrazec (vrsta, potrebe, priporocam, kljucna sestavina, zakaj deluje, barvne razlicice), iskalnik, filtri, slicice, opozorila, gumb Podvoji -->
 
 <div class="login-wrap" id="loginView">
   <div class="login-card">
@@ -748,7 +748,7 @@ header .brand .brand-tag[style]{ opacity:.55 !important }   /* oznaka razlicice 
 
 <div id="appView" class="hidden">
   <header>
-    <div class="brand"><img src="logo.png" alt="Frizerski studio Najs" class="logo-img" /><span class="brand-tag">admin</span><span class="brand-tag" style="opacity:.32;letter-spacing:.05em">v76 · 17.12.</span></div>
+    <div class="brand"><img src="logo.png" alt="Frizerski studio Najs" class="logo-img" /><span class="brand-tag">admin</span><span class="brand-tag" style="opacity:.32;letter-spacing:.05em">v77 · 23.12.</span></div>
     <div class="right"><span class="who" id="whoLabel"></span><button class="btn-ghost" id="pwdBtn">Geslo</button><button class="btn-ghost" id="logoutBtn">Odjava</button></div>
   </header>
 
@@ -770,6 +770,7 @@ header .brand .brand-tag[style]{ opacity:.55 !important }   /* oznaka razlicice 
       <button data-mode="izdelki">Izdelki</button>
       <button data-mode="narocila">Naročila</button>
       <button data-mode="novicke">Novičke</button>
+      <button data-mode="boni">Boni</button>
     </div>
   </div>
 
@@ -802,6 +803,7 @@ header .brand .brand-tag[style]{ opacity:.55 !important }   /* oznaka razlicice 
         <div class="blagajna hidden" id="izdelkiView"></div>
         <div class="blagajna hidden" id="narocilaView"></div>
         <div class="blagajna hidden" id="novickeView"></div>
+        <div class="blagajna hidden" id="boniView"></div>
       </div>
     </div>
   </div>
@@ -1280,7 +1282,7 @@ function rangeText(days){
 }
 function load(){
   nastaviMerilo();
-  var lg=document.getElementById('catLegend'); if(lg)lg.style.display=(mode==='stranke'||mode==='blagajna'||mode==='novicke')?'none':'flex';
+  var lg=document.getElementById('catLegend'); if(lg)lg.style.display=(mode==='stranke'||mode==='blagajna'||mode==='novicke'||mode==='boni')?'none':'flex';
   if(isMobile()&&MINI_BUILT){buildMini();}else{updateMiniSel();}
   if(mode==='nujni'){loadNujni();return;}
   if(mode==='stranke'){loadStranke();return;}
@@ -1288,6 +1290,7 @@ function load(){
   if(mode==='izdelki'){loadIzdelki();return;}
   if(mode==='narocila'){loadNarocila();return;}
   if(mode==='novicke'){loadNovicke();return;}
+  if(mode==='boni'){loadBoni();return;}
   if(mode==='month'){loadMonth();return;}
   calScroll.classList.remove('hidden');nujniList.classList.add('hidden');document.getElementById('strankeView').classList.add('hidden');skrijBlagajno();
   var days=daysForMode();
@@ -1573,7 +1576,7 @@ function uvozShrani(R,btn){
   })();
 }
 
-function skrijBlagajno(){["blagajnaView","izdelkiView","narocilaView","novickeView"].forEach(function(id){var b=document.getElementById(id);if(b)b.classList.add("hidden");});}
+function skrijBlagajno(){["blagajnaView","izdelkiView","narocilaView","novickeView","boniView"].forEach(function(id){var b=document.getElementById(id);if(b)b.classList.add("hidden");});}
 /* ── BLAGAJNA: obracun opravljenih storitev ───────────────────── */
 var NACINI=[['gotovina','💶 Gotovina'],['kartica','💳 Kartica'],['nakazilo','🏦 Nakazilo']];
 function nacinIme(n){for(var i=0;i<NACINI.length;i++){if(NACINI[i][0]===n)return NACINI[i][1];}return n;}
@@ -2186,6 +2189,127 @@ function izrisiNovicke(box, vse, nast){
   });
 }
 
+/* ═══ v77: DARILNI BONI (spletna trgovina) ═══════════════════ */
+var BONI_FILTER='aktivni', BONI_ISCI='';
+function bonDatum(d){ if(!d) return ''; var p=String(d).slice(0,10).split('-'); return (+p[2])+'. '+(+p[1])+'. '+p[0]; }
+function bonStanje(b){ var danes=new Date().toISOString().slice(0,10); if(b.status==='preklican') return 'preklican'; if(Number(b.stanje)<=0||b.status==='porabljen') return 'porabljen'; if(b.velja_do<danes) return 'potekel'; return 'aktiven'; }
+function loadBoni(){
+  calScroll.classList.add('hidden'); nujniList.classList.add('hidden');
+  document.getElementById('strankeView').classList.add('hidden');
+  skrijBlagajno();
+  var box=document.getElementById('boniView'); box.classList.remove('hidden');
+  resetMiniHeight();
+  document.getElementById('rangeLabel').textContent='Darilni boni (spletna trgovina)';
+  box.innerHTML='<div class="empty">Nalagam …</div>';
+  Promise.all([
+    sb.from('darilni_boni').select('*').order('created_at',{ascending:false}).limit(2000),
+    sb.from('darilni_boni_unovcitve').select('*').order('created_at',{ascending:false}).limit(5000)
+  ]).then(function(r){
+    if(r[0].error){ box.innerHTML='<div class="empty">Napaka: '+esc(r[0].error.message)+'</div>'; return; }
+    izrisiBone(box, r[0].data||[], r[1].data||[]);
+  });
+}
+function bonFn(telo){
+  return sb.auth.getSession().then(function(s){
+    var tok=s&&s.data&&s.data.session&&s.data.session.access_token;
+    return fetch(SB_URL+'/functions/v1/darilni-bon',{method:'POST',headers:{'Content-Type':'application/json','apikey':SB_KEY,'Authorization':'Bearer '+tok},body:JSON.stringify(telo)}).then(function(r){ return r.json(); });
+  });
+}
+function izrisiBone(box, vsi, unov){
+  var oznake={aktiven:['Veljaven','#e8f3ec','#2f6b45'],porabljen:['Porabljen','#f1f1f1','#6f7f89'],potekel:['Potekel','#fdf0e1','#8a4f1e'],preklican:['Preklican','#fdecea','#a33a2e']};
+  var st={aktiven:0,porabljen:0,potekel:0,preklican:0}, odprto=0;
+  vsi.forEach(function(b){ var s=bonStanje(b); st[s]++; if(s==='aktiven') odprto+=Number(b.stanje)||0; });
+  var q=BONI_ISCI.trim().toLowerCase().replace(/\s/g,'');
+  var vidni=vsi.filter(function(b){
+    if(BONI_FILTER!=='vsi' && bonStanje(b)!==(BONI_FILTER==='aktivni'?'aktiven':BONI_FILTER)) return false;
+    if(!q) return true;
+    return [b.koda,b.za,b.od,b.email_kupca].some(function(x){ return String(x||'').toLowerCase().replace(/\s/g,'').indexOf(q)>=0; });
+  });
+  var h='<div class="obr-form" style="margin-bottom:1rem">'
+    +'<div class="d-edit-hd">Darilni boni</div>'
+    +'<div style="display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin:.3rem 0 .6rem;font-size:.92rem">'
+    +'<span><b style="font-size:1.3rem">'+st.aktiven+'</b> veljavnih</span>'
+    +'<span><b style="font-size:1.3rem">'+eur(odprto)+'</b> še neunovčeno</span>'
+    +'<span><b style="font-size:1.3rem">'+st.porabljen+'</b> porabljenih</span>'
+    +'<span><b style="font-size:1.3rem">'+st.potekel+'</b> poteklih</span></div>'
+    +'<p style="font-size:.8rem;color:#5f6f79;margin:0">Bone kupci kupijo na najsshop.si in jih prejmejo kot PDF. V salonu poiščite kodo (npr. NAJS-AB12-CD34), kliknite »Unovči« in vpišite znesek storitve ali izdelkov – ostanek ostane na bonu. V spletni trgovini se bon unovči sam, ko kupec vpiše kodo v košarici.</p>'
+    +'</div>'
+    +'<div class="iz-bar"><input type="search" id="boIsci" placeholder="Koda, ime ali e-naslov" value="'+esc(BONI_ISCI)+'"><select id="boFilter">'
+    +[['aktivni','Veljavni ('+st.aktiven+')'],['porabljen','Porabljeni ('+st.porabljen+')'],['potekel','Potekli ('+st.potekel+')'],['preklican','Preklicani ('+st.preklican+')'],['vsi','Vsi ('+vsi.length+')']].map(function(o){ return '<option value="'+o[0]+'"'+(BONI_FILTER===o[0]?' selected':'')+'>'+o[1]+'</option>'; }).join('')
+    +'</select></div>';
+  if(!vidni.length) h+='<div class="empty">'+(vsi.length?'Ni bonov za ta izbor.':'Še ni prodanih darilnih bonov.')+'</div>';
+  else h+='<div class="bl-list">'+vidni.map(function(b){
+    var s=bonStanje(b), o=oznake[s];
+    var zg=unov.filter(function(u){ return u.bon_id===b.id; });
+    return '<div class="bl-row" style="flex-wrap:wrap;gap:.4rem .8rem;align-items:flex-start">'
+      +'<div class="bl-l" style="flex:1 1 260px;min-width:0"><b style="letter-spacing:.06em">'+esc(b.koda)+'</b> · '+eur(b.znesek)+(Number(b.stanje)!==Number(b.znesek)&&s!=='preklican'?' · <b>na voljo '+eur(b.stanje)+'</b>':'')
+      +'<div class="bl-svc">'+(b.za?'Za: '+esc(b.za)+' · ':'')+(b.od?'Od: '+esc(b.od)+' · ':'')+'kupec '+esc(b.email_kupca||'-')+'</div>'
+      +'<div class="bl-svc">Izdan '+bonDatum(b.izdan_at)+' · velja do <b>'+bonDatum(b.velja_do)+'</b>'+(b.narocilo_id?' · naročilo '+esc(String(b.narocilo_id).slice(0,8).toUpperCase()):'')+(b.poslan_at?' · PDF poslan '+bonDatum(b.poslan_at):' · <span style="color:#a33a2e">PDF še ni poslan</span>')+'</div>'
+      +(zg.length?'<div class="bl-svc">Unovčeno: '+zg.map(function(u){ return bonDatum(u.created_at)+' '+eur(u.znesek)+' ('+(u.kje==='salon'?'salon':'trgovina')+(u.preklicano?', vrnjeno':'')+')'; }).join(' · ')+'</div>':'')
+      +'<div class="bo-unovci" data-bo-form="'+esc(b.koda)+'" hidden style="margin-top:.5rem"><div class="obr-row"><label>Znesek (€)<input type="text" class="bo-zn" value="'+esc(String(b.stanje).replace('.',','))+'"></label><label>Opomba<input type="text" class="bo-op" placeholder="npr. striženje in barvanje"></label></div>'
+      +'<button class="act save" data-bo-potrdi="'+esc(b.koda)+'">Potrdi unovčenje</button> <span class="msg" data-bo-msg="'+esc(b.koda)+'"></span></div>'
+      +'</div><div class="bl-r" style="flex-direction:column;align-items:flex-end;gap:.4rem;flex-shrink:0">'
+      +'<span class="bl-rn" style="background:'+o[1]+';color:'+o[2]+'">'+o[0]+'</span>'
+      +(s==='aktiven'||s==='potekel'?'<button class="act save" data-bo-unovci="'+esc(b.koda)+'">Unovči</button>':'')
+      +'<button class="act" data-bo-pdf="'+esc(b.koda)+'">PDF</button>'
+      +(s!=='preklican'?'<button class="act" data-bo-poslji="'+esc(b.koda)+'" title="Ponovno pošlje PDF kupcu ali na drug e-naslov">Pošlji</button>':'')
+      +(s==='aktiven'?'<button class="act" data-bo-preklic="'+esc(b.koda)+'" title="Npr. ob vračilu denarja – bon preneha veljati">Prekliči</button>':'')
+      +'</div></div>';
+  }).join('')+'</div>';
+  box.innerHTML=h;
+  var isci=document.getElementById('boIsci');
+  isci.oninput=function(){ BONI_ISCI=this.value; var p=this.selectionStart; izrisiBone(box,vsi,unov); var n=document.getElementById('boIsci'); n.focus(); try{ n.setSelectionRange(p,p); }catch(e){} };
+  document.getElementById('boFilter').onchange=function(){ BONI_FILTER=this.value; izrisiBone(box,vsi,unov); };
+  box.querySelectorAll('[data-bo-unovci]').forEach(function(btn){ btn.onclick=function(){ var f=box.querySelector('[data-bo-form="'+btn.getAttribute('data-bo-unovci')+'"]'); f.hidden=!f.hidden; if(!f.hidden) f.querySelector('.bo-zn').focus(); }; });
+  box.querySelectorAll('[data-bo-potrdi]').forEach(function(btn){
+    btn.onclick=function(){
+      var koda=btn.getAttribute('data-bo-potrdi'), f=box.querySelector('[data-bo-form="'+koda+'"]'), m=box.querySelector('[data-bo-msg="'+koda+'"]');
+      var b=vsi.filter(function(x){ return x.koda===koda; })[0];
+      var z=parseFloat(String(f.querySelector('.bo-zn').value).replace(',','.'));
+      if(!(z>0)){ m.textContent='Vpišite znesek.'; m.className='msg err'; return; }
+      var potekel=bonStanje(b)==='potekel';
+      if(potekel && !confirm('Bon je potekel ('+bonDatum(b.velja_do)+'). Ga vseeno unovčim?')) return;
+      if(!confirm('Unovčim '+eur(z)+' z bona '+koda+'?')) return;
+      btn.disabled=true;
+      sb.rpc('unovci_bon',{koda:koda,znesek:z,opomba:f.querySelector('.bo-op').value||null,kljub_poteku:potekel}).then(function(r){
+        btn.disabled=false; var d=r.data||{};
+        if(r.error||!d.ok){ m.textContent=r.error?r.error.message:(d.napaka==='znesek'?'Znesek je večji od stanja ('+eur(d.stanje)+').':'Ni uspelo: '+d.napaka); m.className='msg err'; return; }
+        loadBoni();
+      });
+    };
+  });
+  box.querySelectorAll('[data-bo-pdf]').forEach(function(btn){
+    btn.onclick=function(){
+      btn.disabled=true; btn.textContent='…';
+      bonFn({akcija:'pdf',koda:btn.getAttribute('data-bo-pdf')}).then(function(d){
+        btn.disabled=false; btn.textContent='PDF';
+        if(!d||!d.ok){ alert('PDF ni na voljo: '+(d&&d.napaka||'napaka')); return; }
+        var bin=atob(d.pdf), u8=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
+        var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([u8],{type:'application/pdf'})); a.download=d.ime; document.body.appendChild(a); a.click(); a.remove();
+      }).catch(function(){ btn.disabled=false; btn.textContent='PDF'; alert('Povezava ni uspela.'); });
+    };
+  });
+  box.querySelectorAll('[data-bo-poslji]').forEach(function(btn){
+    btn.onclick=function(){
+      var koda=btn.getAttribute('data-bo-poslji'), b=vsi.filter(function(x){ return x.koda===koda; })[0];
+      var em=prompt('Na kateri e-naslov pošljem bon '+koda+'?', b.email_kupca||''); if(!em) return;
+      btn.disabled=true; btn.textContent='Pošiljam …';
+      bonFn({akcija:'poslji',koda:koda,email:em.trim()}).then(function(d){
+        btn.disabled=false; btn.textContent='Pošlji';
+        if(!d||!d.ok){ alert('Ni poslano: '+(d&&(d.napaka+(d.podrobnosti?' – '+d.podrobnosti:''))||'napaka')); return; }
+        alert('Bon je poslan na '+d.email+'.'); loadBoni();
+      }).catch(function(){ btn.disabled=false; btn.textContent='Pošlji'; alert('Povezava ni uspela.'); });
+    };
+  });
+  box.querySelectorAll('[data-bo-preklic]').forEach(function(btn){
+    btn.onclick=function(){
+      var koda=btn.getAttribute('data-bo-preklic');
+      if(!confirm('Prekličem bon '+koda+'?\nBon preneha veljati (npr. ob vračilu denarja). Tega ni mogoče razveljaviti.')) return;
+      sb.rpc('preklici_bon',{koda:koda}).then(function(r){ if(r.error||!(r.data&&r.data.ok)){ alert('Ni preklicano.'); return; } loadBoni(); });
+    };
+  });
+}
+
 /* ═══ NAROČILA (spletna trgovina) ═══════════════════════════ */
 var STATUSI_TRG=[['novo','Novo – čaka plačilo'],['placano','Plačano'],['pripravljeno','Pripravljeno za prevzem'],['poslano','Poslano'],['prevzeto','Prevzeto'],['preklicano','Preklicano']];
 function statusImeTrg(s){for(var i=0;i<STATUSI_TRG.length;i++){if(STATUSI_TRG[i][0]===s)return STATUSI_TRG[i][1];}return s;}
@@ -2255,13 +2379,14 @@ function izrisiNarocila(box,vrstice){
   if(!vrstice.length){ wrap.innerHTML='<div class="empty">Še ni naročil iz spletne trgovine.</div>'; return; }
   wrap.innerHTML='<div class="bl-list">'+vrstice.map(function(o){
     var postavke=Array.isArray(o.postavke)?o.postavke:[];
-    var izdelkiTxt=postavke.map(function(p){return esc(p.naziv)+' ×'+p.kolicina;}).join(', ');
-    var dostavaTxt = o.nacin_dostave==='posta' ? ('Pošta: '+esc(o.naslov||'')+', '+esc(o.posta||'')) : 'Prevzem v salonu';
-    var placiloTxt = o.nacin_placila==='flik' ? 'Flik' : o.nacin_placila==='povzetje' ? ('<b>Po povzetju</b>'+(Number(o.doplacilo)?' (+'+eur(o.doplacilo)+')':''))
+    var izdelkiTxt=postavke.map(function(p){return p.tip==='bon'?('<b>Darilni bon '+esc(p.velikost||'')+'</b>'+(p.za?' za '+esc(p.za):'')):(esc(p.naziv)+' ×'+p.kolicina);}).join(', ');
+    var imaBone=postavke.some(function(p){return p.tip==='bon';});
+    var dostavaTxt = o.nacin_dostave==='posta' ? ('Pošta: '+esc(o.naslov||'')+', '+esc(o.posta||'')) : o.nacin_dostave==='eposta' ? 'Darilni bon po e-pošti' : 'Prevzem v salonu';
+    var placiloTxt = o.nacin_placila==='bon' ? '<b>Plačano z darilnim bonom</b>' : o.nacin_placila==='flik' ? 'Flik' : o.nacin_placila==='povzetje' ? ('<b>Po povzetju</b>'+(Number(o.doplacilo)?' (+'+eur(o.doplacilo)+')':''))
       : o.nacin_placila==='ob_prevzemu' ? '<b>Plačilo ob prevzemu</b> – ko je pripravljeno, nastavite »Pripravljeno za prevzem« (stranka dobi SMS)'
       : o.nacin_placila==='kartica' ? (o.status==='novo' ? '<b>Kartica (SumUp)</b> – plačilo še ni potrjeno' : '<b>Kartica (SumUp)</b> – plačano'+(o.placano_at?' '+new Date(o.placano_at).toLocaleString('sl-SI',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}):'')) : 'Nakazilo';
     /* v62: statusi glede na nacin dostave – »Pripravljeno za prevzem« samo pri prevzemu v salonu, »Poslano« samo pri posti */
-    var dovoljeni = o.nacin_dostave==='posta' ? ['novo','placano','poslano','prevzeto','preklicano'] : ['novo','placano','pripravljeno','prevzeto','preklicano'];
+    var dovoljeni = o.nacin_dostave==='eposta' ? ['novo','placano','preklicano'] : o.nacin_dostave==='posta' ? ['novo','placano','poslano','prevzeto','preklicano'] : ['novo','placano','pripravljeno','prevzeto','preklicano'];
     var statusSel='<select class="nar-status" data-id="'+o.id+'">'+STATUSI_TRG.filter(function(s){ return dovoljeni.indexOf(s[0])>=0 || s[0]===o.status; }).map(function(s){
       var ime=s[1];
       if(s[0]==='novo' && (o.nacin_placila==='ob_prevzemu'||o.nacin_placila==='povzetje')) ime='Novo – za pripravo';
@@ -2273,10 +2398,12 @@ function izrisiNarocila(box,vrstice){
       +'<b>'+esc(o.ime)+'</b> · '+esc(o.telefon)+(o.email?(' · '+esc(o.email)):'')
       +'<div class="bl-svc">'+izdelkiTxt+'</div>'
       +'<div class="bl-svc">'+dostavaTxt+' · '+placiloTxt+' · '+prettyDate(String(o.created_at).slice(0,10))+'</div>'
+      +(imaBone&&o.status==='novo'&&o.nacin_placila!=='kartica'?'<div class="bl-svc" style="color:#8d1f2c">Ko nakazilo prejmete in naročilo označite kot »Plačano«, se darilni bon (PDF) sam pošlje kupcu.</div>':'')
+      +(imaBone&&o.status!=='novo'&&o.status!=='preklicano'?'<div class="bl-svc" style="color:#2f6b45">Darilni bon je izdan – zavihek Boni.</div>':'')
       +(o.nacin_dostave==='posta'?('<div class="obr-row" style="margin-top:.4rem"><label>Sledilna številka<input type="text" class="nar-sled" data-id="'+o.id+'" value="'+esc(o.sledilna_stevilka||'')+'"></label></div>'):'')
       +'</div>'
       +'<div class="bl-r" style="flex-direction:column;align-items:flex-end;gap:.4rem;flex-shrink:0">'
-      +'<b>'+eur(o.skupaj)+'</b>'+(Number(o.popust)?'<span style="font-size:.78rem;color:#2f6b45">popust −'+eur(o.popust)+(o.koda_popusta?' ('+esc(o.koda_popusta)+')':'')+'</span>':'')+statusSel
+      +'<b>'+eur(o.skupaj)+'</b>'+(Number(o.bon_znesek)?'<span style="font-size:.78rem;color:#8d1f2c">bon −'+eur(o.bon_znesek)+' ('+esc(o.bon_koda||'')+')</span>':'')+(Number(o.popust)?'<span style="font-size:.78rem;color:#2f6b45">popust −'+eur(o.popust)+(o.koda_popusta?' ('+esc(o.koda_popusta)+')':'')+'</span>':'')+statusSel
       +'<button class="act save" data-save="'+o.id+'" style="white-space:nowrap">Shrani</button>'
       +'</div></div>';
   }).join('')+'</div>';
